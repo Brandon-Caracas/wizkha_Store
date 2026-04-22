@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wizkha Store - Vaporizadores Premium</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- 🔞 VERIFICACIÓN DE EDAD (INTEGRADA SIN POPUP) -->
+    <div class="age-verification-overlay" id="ageVerificationOverlay">
+        <div class="age-verification-modal" id="ageVerificationModal">
+            <div class="age-modal-content">
+                <div class="age-icon">🔞</div>
+                <h1 class="age-title">PROHIBIDA LA VENTA A MENORES</h1>
+                <p class="age-text">Debes ser mayor de 18 años para continuar</p>
+                <p class="age-question">¿ERES MAYOR DE 18 AÑOS?</p>
+                <div class="age-buttons">
+                    <button class="btn-yes" onclick="confirmarEdad()">✅ SÍ, SOY MAYOR</button>
+                    <button class="btn-no" onclick="denegarEdad()">❌ NO</button>
+                </div>
+                <p class="age-disclaimer">*Debes ser mayor de edad para acceder</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animación de Carga con Humo -->
+    <div class="smoke-container" id="smokeContainer" style="display: none;">
+        <div class="smoke-overlay"></div>
+        <svg class="smoke-svg" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+            <!-- Humo SVG animado -->
+            <defs>
+                <filter id="blur">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="3" />
+                </filter>
+            </defs>
+            <!-- Nubes de humo principales -->
+            <ellipse cx="200" cy="300" rx="120" ry="100" class="smoke-cloud cloud-1" />
+            <ellipse cx="150" cy="250" rx="90" ry="80" class="smoke-cloud cloud-2" />
+            <ellipse cx="250" cy="270" rx="100" ry="85" class="smoke-cloud cloud-3" />
+            <ellipse cx="200" cy="200" rx="80" ry="70" class="smoke-cloud cloud-4" />
+        </svg>
+
+        <!-- Título centrado con animación -->
+        <div class="splash-screen">
+            <h1 class="splash-title">Wizkha Vaping</h1>
+            <p class="splash-subtitle">Si la iguana Cogio La De El Dia ¿ Tu que esperas ?</p>
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header/Navbar -->
+    <header class="navbar">
+        <!-- ⚠️ AVISO PERMANENTE DE MAYORÍA DE EDAD -->
+        <div class="age-warning-banner">⚠️ NO SE VENDE A MENORES DE EDAD</div>
+
+        <div class="navbar-container">
+            <div class="logo">
+                <img src="assets/logo.png" alt="Iguana Chill Logo" class="logo-mascot">
+                <h1>Wizkha Vaping</h1>
+            </div>
+
+            <!-- El botón de música ahora está integrado en el menú -->
+
+
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#catalogo" class="nav-link">Catálogo</a>
+                <a href="#ofertas" class="nav-link">Ofertas</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+
+                <!-- 🎵 BOTÓN DE MÚSICA (Integrado en el menú) -->
+                <button class="music-btn-menu" id="musicBtn" title="Reproducir/Pausar música">
+                    <span class="music-icon">🎵</span>
+                    <span class="music-text">Música</span>
+                </button>
+                <!-- Audio oculto -->
+                <audio id="bgMusic" preload="none"></audio>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h2 class="hero-title"> WIZKHA VAPING</h2>
+                <p class="hero-subtitle">!LA DE EL DIA SIEMPRE ESTA ASEGURADA¡</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary"
+                        onclick="document.getElementById('catalogo').scrollIntoView({behavior: 'smooth'})">
+                        Explorar Productos
+                    </button>
+                    <button class="btn btn-outline"
+                        onclick="document.getElementById('contacto').scrollIntoView({behavior: 'smooth'})">
+                        CONTÁCTANOS
+                    </button>
+                </div>
+            </div>
+            <div class="hero-mascot">
+                <img src="assets/wizkha-hero-v2.jpg" alt="Wizkha Vaping" id="heroMascot"
+                    style="border-radius: 20px; width: 100%; max-width: 800px; height: auto;">
+            </div>
+        </div>
+        <!-- Animación de fondo Apple-style -->
+        <div class="hero-glow"></div>
+    </section>
+
+    <!-- Carrito Lateral -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Mi Carrito</h3>
+            <button class="close-cart" id="closeCart">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Tu carrito está vacío OFF</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">0 COP</span>
+            </div>
+            <button class="btn btn-primary btn-full" id="whatsappBtn" onclick="abrirFormularioCompra()">
+                💳 Proceder a Comprar
+            </button>
+            <button class="btn btn-link btn-full" onclick="closeCartSidebar()">
+                ← Seguir Comprando
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay del Carrito -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- 📋 MODAL DE COMPRA MODERNO -->
+    <div class="checkout-overlay" id="checkoutOverlay" onclick="cerrarFormularioCompra()"></div>
+    <div class="checkout-modal" id="checkoutModal">
+        <button class="modal-close" onclick="cerrarFormularioCompra()">✕</button>
+
+        <h2 class="checkout-title">📋 COMPLETA TU COMPRA</h2>
+
+        <!-- Resumen del Pedido -->
+        <div class="order-summary">
+            <h3>📦 Resumen del Pedido</h3>
+            <div id="orderItems" class="order-items"></div>
+            <div class="order-total">
+                <strong>TOTAL:</strong>
+                <span id="orderTotal">0 COP</span>
+            </div>
+        </div>
+
+        <!-- Formulario de Compra -->
+        <form id="checkoutForm" class="checkout-form">
+            <!-- Nombre -->
+            <div class="form-group">
+                <label for="clientName">👤 NOMBRE COMPLETO *</label>
+                <input type="text" id="clientName" name="clientName" required placeholder="Juan García López">
+            </div>
+
+            <!-- Edad -->
+            <div class="form-group">
+                <label for="clientAge">🎂 EDAD *</label>
+                <input type="number" id="clientAge" name="clientAge" min="18" required placeholder="18">
+            </div>
+
+            <!-- Dirección -->
+            <div class="form-group">
+                <label for="clientAddress">📍 DIRECCIÓN DE ENTREGA *</label>
+                <textarea id="clientAddress" name="clientAddress" required placeholder="Calle #123, Apto 4, Ciudad"
+                    rows="3"></textarea>
+            </div>
+
+            <!-- Teléfono -->
+            <div class="form-group">
+                <label for="clientPhone">📱 TELÉFONO (OPCIONAL)</label>
+                <input type="tel" id="clientPhone" name="clientPhone" placeholder="3104433445">
+            </div>
+
+            <!-- Método de Pago -->
+            <div class="form-group">
+                <label>💳 MÉTODO DE PAGO *</label>
+                <div class="payment-options">
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="efectivo" checked onchange="toggleNequiInfo()">
+                        <span class="payment-label">💵 EFECTIVO</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="nequi" onchange="toggleNequiInfo()">
+                        <span class="payment-label">📱 NEQUI</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Información de Nequi (Oculta) -->
+            <div class="nequi-alert" id="nequiAlert" style="display: none;">
+                <div class="alert-header">💳 PAGO POR NEQUI</div>
+                <p class="alert-number"><strong>Número:</strong> 3104433445</p>
+                <p class="alert-message">📲 El comprobante debe ser enviado por WhatsApp</p>
+            </div>
+
+            <!-- Botón Enviar -->
+            <button type="button" class="btn-submit" onclick="enviarPorWhatsapp()">📲 ENVIAR PEDIDO POR
+                WHATSAPP</button>
+        </form>
+    </div>
+
+    <!-- Catálogo de Productos -->
+    <section class="catalogo" id="catalogo">
+        <div class="container">
+            <h2 class="section-title">Catálogo de Productos</h2>
+
+            <!-- Filtros -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="todos">Todos</button>
+                <button class="filter-btn" data-filter="pod">Pod Mods</button>
+                <button class="filter-btn" data-filter="box">Box Mods</button>
+                <button class="filter-btn" data-filter="pen">Pen Style</button>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Los productos se cargarán aquí con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Ofertas -->
+    <section class="ofertas" id="ofertas">
+        <div class="container">
+            <h2 class="section-title">🔥 Oferta Especial</h2>
+            <div class="oferta-featured">
+                <div class="oferta-featured-img">
+                    <img src="assets/promo-iguana.png" alt="Promoción Wizkha Store"
+                        onerror="this.src='assets/iguana-hero.png'">
+                    <div class="oferta-badge-featured">¡OFERTA!</div>
+                </div>
+                <div class="oferta-featured-info">
+                    <h3 class="oferta-featured-title">Kit Pyne Pod Completo lleva 2 vaper en Descuento%</h3>
+                    <p class="oferta-featured-desc">El lado más chill del vapeo. Consigue tu Pyne Pod con los mejores
+                        sabores. ¡El combo perfecto para vivir la experiencia al máximo!</p>
+                    <div class="oferta-featured-price">
+                        <span class="price-original">$60.000</span>
+                        <span class="price-sale">$55.000</span>
+                    </div>
+                    <button class="btn btn-primary btn-full add-to-cart-btn"
+                        onclick="addToCart(99, 55000, 'Kit Pyne Pod Completo')">
+                        🛒 Añadir al Carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Sección Estilo de Vida (Cleaned) -->
+    <section class="lifestyle">
+        <div class="container lifestyle-grid-minimal">
+            <div class="lifestyle-content text-center">
+                <h2 class="section-title">Estilo de Vida Urbano</h2>
+                <p>Nuestra esencia se basa en la relajación y el estilo. Únete a la comunidad Wizkha y vive la
+                    experiencia definitiva de sabor y vapor.</p>
+                <div class="lifestyle-features">
+                    <span>✨ Vanguardia</span>
+                    <span>🔥 Intensidad</span>
+                    <span>🌀 Densidad</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Características -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">¿Por qué elegir Wizkha Store?</h2>
+            <div class="split-features">
+                <div class="feature-card">
+                    <div class="feature-icon-img">
+                        <img src="assets/icon-cart.png" alt="Shopping">
+                    </div>
+                    <h3>Compra Segura</h3>
+                    <p>Proceso de compra rápido y confiable vía WhatsApp</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-img">
+                        <img src="assets/icon-faq.png" alt="FAQ">
+                    </div>
+                    <h3>Soporte 24/7</h3>
+                    <p>¿Tienes dudas? Nuestra iguana siempre está lista para ayudar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section class="contacto" id="contacto">
+        <div class="container">
+            <h2 class="section-title">CONTÁCTANOS</h2>
+            <div class="contacto-content">
+                <div class="contacto-info">
+                    <h3>Contáctanos</h3>
+                    <div class="info-item">
+                        <span class="info-icon">🛵</span>
+                        <p>Tienda Virtual - Solo Domicilios</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">📱</span>
+                        <p>+57 310 443 3445</p>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">✉️</span>
+                        <p>trimlyprofesional@gmail.com</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/wizkha_vaping?igsh=M3owYTl3MHpqNWdp&utm_source=qr"
+                            target="_blank" class="social-link">Instagram</a>
+                    </div>
+                </div>
+                <form class="contacto-form">
+                    <input type="text" placeholder="Tu nombre" required>
+                    <input type="email" placeholder="Tu email" required>
+                    <textarea placeholder="Tu mensaje" rows="4" required></textarea>
+                    <button type="submit" class="btn btn-primary btn-full">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Wizkha Store. Todos los derechos reservados.</p>
+            <p class="disclaimer">*Uso solo para mayores de 18 años</p>
+        </div>
+    </footer>
+
+    <!-- 🛒 BOTÓN DE CARRITO FLOTANTE (ESTILO FAB) -->
+    <button class="cart-btn" id="cartBtn">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
